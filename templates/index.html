@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Royal Bot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .status {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        .running { color: green; }
+        .stopped { color: red; }
+        form {
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff;
+            border: 1px solid #ccc;
+        }
+        input {
+            margin: 5px;
+            padding: 5px;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: #007BFF;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        a {
+            display: inline-block;
+            margin: 5px 0;
+            text-decoration: none;
+            color: white;
+            background: #28a745;
+            padding: 8px 15px;
+            border-radius: 4px;
+        }
+        a.stop {
+            background: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <h1>Royal Telegram AutoCall Bot</h1>
+
+    <p class="status">
+        Status: 
+        {% if status == "Running" %}
+            <span class="running">🟢 {{ status }}</span>
+        {% else %}
+            <span class="stopped">🔴 {{ status }}</span>
+        {% endif %}
+    </p>
+
+    <p>Current Schedule: <b>{{ hour }}:{{ "%02d"|format(minute) }}</b></p>
+
+    <form action="/set_time" method="post">
+        <h3>⏰ Update Schedule</h3>
+        <label>Hour (0–23):</label>
+        <input type="number" name="hour" min="0" max="23" value="{{ hour }}" required>
+        <label>Minute (0–59):</label>
+        <input type="number" name="minute" min="0" max="59" value="{{ minute }}" required>
+        <br>
+        <button type="submit">Update Time</button>
+    </form>
+
+    <a href="/start">▶️ Start Bot</a>
+    <a href="/stop" class="stop">⏹️ Stop Bot</a>
+</body>
+</html>
